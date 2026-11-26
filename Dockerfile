@@ -10,6 +10,7 @@ WORKDIR /app
 COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 COPY backend/ /app/backend/
+COPY data/raw/healthcare-dataset-stroke-data.csv /app/data/raw/healthcare-dataset-stroke-data.csv
 COPY --from=frontend /build/dist /app/frontend/dist
 ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Q_SMARTSTROKE_WORKBOOK_PATH=/app/state/q_smartstroke_workbook.xlsx
 EXPOSE 8000
